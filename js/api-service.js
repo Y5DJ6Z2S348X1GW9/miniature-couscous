@@ -1,18 +1,24 @@
 /**
- * API服务模块 - 处理与Outlook注册相关的API请求
+ * api-service.js
+ * 处理与Outlook注册API的交互
  */
 
 class OutlookAPIService {
     constructor() {
-        this.baseUrl = 'https://signup.live.com';
-        this.proxyUrls = [
-            'https://cors-anywhere.herokuapp.com/',
-            'https://api.allorigins.win/raw?url=',
-            'https://cors-proxy.htmldriven.com/?url='
+        this.apiBaseUrl = 'https://signup.live.com/api/v1/';
+        this.retryLimit = 3;
+        this.retryDelay = 2000; // 初始重试延迟（毫秒）
+        this.registrationSteps = [
+            { name: '验证邮箱可用性', weight: 15 },
+            { name: '验证个人信息', weight: 20 },
+            { name: '创建账户', weight: 30 },
+            { name: '设置安全选项', weight: 20 },
+            { name: '完成注册', weight: 15 }
         ];
-        this.currentProxyIndex = 0;
-        this.maxRetries = 5;
-        this.retryDelay = 1000; // 毫秒
+        
+        // 注册状态更新回调
+        this.onProgressUpdate = null;
+        this.onStatusUpdate = null;
     }
 
     /**
