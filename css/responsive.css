@@ -1,0 +1,101 @@
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .theme-toggle {
+        align-self: flex-end;
+    }
+    
+    .registration-container {
+        box-shadow: none;
+    }
+    
+    .tab-content {
+        padding: 20px 15px;
+    }
+    
+    .form-progress {
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+    
+    .progress-step {
+        min-width: 80px;
+    }
+    
+    .form-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .prev-btn, .next-btn, .submit-btn {
+        width: 100%;
+    }
+    
+    .phone-input-group {
+        flex-direction: column;
+    }
+    
+    .phone-input-group select {
+        width: 100%;
+    }
+    
+    .verification-input-group {
+        flex-direction: column;
+    }
+    
+    .captcha-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    #captcha-box {
+        height: 50px;
+    }
+    
+    .summary-item {
+        flex-direction: column;
+    }
+    
+    .summary-label {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    
+    .notification {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+    
+    .logo img {
+        height: 30px;
+    }
+    
+    .tab-btn {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    
+    .step-text {
+        display: none;
+    }
+    
+    .form-step h2 {
+        font-size: 1.3rem;
+    }
+}

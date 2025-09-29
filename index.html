@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outlook邮箱注册助手</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/form.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="img/outlook-logo.svg" alt="Outlook Logo">
+                <h1>Outlook邮箱注册助手</h1>
+            </div>
+            <div class="theme-toggle">
+                <button id="theme-toggle-btn"><i class="fas fa-moon"></i></button>
+            </div>
+        </header>
+
+        <main>
+            <div class="registration-container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="register">注册新账户</button>
+                    <button class="tab-btn" data-tab="help">注册帮助</button>
+                </div>
+
+                <div class="tab-content active" id="register-tab">
+                    <div class="form-progress">
+                        <div class="progress-step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-text">基本信息</span>
+                        </div>
+                        <div class="progress-step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-text">账户设置</span>
+                        </div>
+                        <div class="progress-step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-text">验证</span>
+                        </div>
+                        <div class="progress-step" data-step="4">
+                            <span class="step-number">4</span>
+                            <span class="step-text">完成</span>
+                        </div>
+                    </div>
+
+                    <form id="registration-form">
+                        <!-- 步骤1: 基本信息 -->
+                        <div class="form-step active" data-step="1">
+                            <h2>基本信息</h2>
+                            <div class="form-group">
+                                <label for="first-name">名字</label>
+                                <input type="text" id="first-name" name="first-name" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name">姓氏</label>
+                                <input type="text" id="last-name" name="last-name" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="birth-date">出生日期</label>
+                                <input type="date" id="birth-date" name="birth-date" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="country">国家/地区</label>
+                                <select id="country" name="country" required>
+                                    <option value="">请选择国家/地区</option>
+                                    <option value="CN">中国</option>
+                                    <option value="US">美国</option>
+                                    <option value="GB">英国</option>
+                                    <option value="CA">加拿大</option>
+                                    <option value="AU">澳大利亚</option>
+                                    <!-- 更多国家将通过JavaScript动态添加 -->
+                                </select>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="button" class="next-btn">下一步</button>
+                            </div>
+                        </div>
+
+                        <!-- 步骤2: 账户设置 -->
+                        <div class="form-step" data-step="2">
+                            <h2>账户设置</h2>
+                            <div class="form-group">
+                                <label for="email">邮箱地址</label>
+                                <div class="email-input-group">
+                                    <input type="text" id="email-prefix" name="email-prefix" required>
+                                    <span class="email-domain">@outlook.com</span>
+                                </div>
+                                <div class="email-suggestions" id="email-suggestions"></div>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">密码</label>
+                                <div class="password-input-group">
+                                    <input type="password" id="password" name="password" required>
+                                    <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+                                </div>
+                                <div class="password-strength">
+                                    <div class="strength-meter">
+                                        <div class="strength-meter-fill"></div>
+                                    </div>
+                                    <span class="strength-text">密码强度: 弱</span>
+                                </div>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">确认密码</label>
+                                <div class="password-input-group">
+                                    <input type="password" id="confirm-password" name="confirm-password" required>
+                                    <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+                                </div>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="button" class="prev-btn">上一步</button>
+                                <button type="button" class="next-btn">下一步</button>
+                            </div>
+                        </div>
+
+                        <!-- 步骤3: 验证 -->
+                        <div class="form-step" data-step="3">
+                            <h2>验证</h2>
+                            <div class="form-group">
+                                <label for="phone">手机号码</label>
+                                <div class="phone-input-group">
+                                    <select id="country-code" name="country-code" required>
+                                        <option value="+86">+86 (中国)</option>
+                                        <option value="+1">+1 (美国/加拿大)</option>
+                                        <option value="+44">+44 (英国)</option>
+                                        <!-- 更多国家代码将通过JavaScript动态添加 -->
+                                    </select>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group verification-group">
+                                <label for="verification-code">验证码</label>
+                                <div class="verification-input-group">
+                                    <input type="text" id="verification-code" name="verification-code" required>
+                                    <button type="button" id="send-code-btn">发送验证码</button>
+                                </div>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="captcha-container">
+                                <div id="captcha-box">
+                                    <!-- 验证码将通过JavaScript动态生成 -->
+                                </div>
+                                <button type="button" id="refresh-captcha">刷新</button>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="terms" name="terms" required>
+                                    <label for="terms">我已阅读并同意 <a href="#" class="terms-link">服务条款</a> 和 <a href="#" class="privacy-link">隐私政策</a></label>
+                                </div>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="button" class="prev-btn">上一步</button>
+                                <button type="button" class="next-btn">下一步</button>
+                            </div>
+                        </div>
+
+                        <!-- 步骤4: 完成 -->
+                        <div class="form-step" data-step="4">
+                            <h2>完成注册</h2>
+                            <div class="summary-container">
+                                <h3>账户信息确认</h3>
+                                <div class="summary-item">
+                                    <span class="summary-label">姓名:</span>
+                                    <span class="summary-value" id="summary-name"></span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">邮箱:</span>
+                                    <span class="summary-value" id="summary-email"></span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">国家/地区:</span>
+                                    <span class="summary-value" id="summary-country"></span>
+                                </div>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="button" class="prev-btn">上一步</button>
+                                <button type="submit" class="submit-btn">创建账户</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-content" id="help-tab">
+                    <div class="help-content">
+                        <h2>注册帮助</h2>
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header">为什么我无法注册Outlook邮箱？</div>
+                                <div class="accordion-content">
+                                    <p>注册失败可能有多种原因，包括：</p>
+                                    <ul>
+                                        <li>网络连接问题或VPN限制</li>
+                                        <li>输入的信息不符合要求</li>
+                                        <li>您选择的邮箱名已被占用</li>
+                                        <li>验证步骤未完成</li>
+                                        <li>Microsoft服务器暂时性问题</li>
+                                    </ul>
+                                    <p>本工具会帮助您解决这些问题，提高注册成功率。</p>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">如何选择一个好的邮箱名？</div>
+                                <div class="accordion-content">
+                                    <p>选择邮箱名的建议：</p>
+                                    <ul>
+                                        <li>使用您的真实姓名或其变体</li>
+                                        <li>避免使用特殊字符和数字过多</li>
+                                        <li>保持简短和易记</li>
+                                        <li>避免使用敏感词汇</li>
+                                    </ul>
+                                    <p>我们的工具会自动检查您选择的邮箱名是否可用，并提供替代建议。</p>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">为什么需要手机验证？</div>
+                                <div class="accordion-content">
+                                    <p>Microsoft要求手机验证以：</p>
+                                    <ul>
+                                        <li>验证您的身份</li>
+                                        <li>防止自动化机器人创建大量账户</li>
+                                        <li>提供账户恢复选项</li>
+                                        <li>增强账户安全性</li>
+                                    </ul>
+                                    <p>我们的工具会确保验证过程顺利完成。</p>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">注册过程中遇到技术问题怎么办？</div>
+                                <div class="accordion-content">
+                                    <p>如果遇到技术问题：</p>
+                                    <ul>
+                                        <li>检查您的网络连接</li>
+                                        <li>尝试使用不同的浏览器</li>
+                                        <li>清除浏览器缓存和Cookie</li>
+                                        <li>暂时关闭VPN或代理</li>
+                                        <li>稍后再试</li>
+                                    </ul>
+                                    <p>我们的工具内置了多种问题解决机制，会自动尝试不同的方法来帮助您成功注册。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="modal" id="terms-modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>服务条款</h2>
+                <div class="modal-body">
+                    <p>这是Outlook邮箱注册助手的服务条款。使用本工具即表示您同意以下条款：</p>
+                    <ol>
+                        <li>本工具仅用于辅助用户注册Microsoft Outlook邮箱。</li>
+                        <li>用户需遵守Microsoft的服务条款和政策。</li>
+                        <li>本工具不存储用户的个人信息或密码。</li>
+                        <li>用户应对其账户安全负责。</li>
+                        <li>本工具不保证100%注册成功，但会尽力提高成功率。</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="privacy-modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>隐私政策</h2>
+                <div class="modal-body">
+                    <p>Outlook邮箱注册助手隐私政策：</p>
+                    <ol>
+                        <li>本工具不会收集或存储您的个人信息。</li>
+                        <li>所有输入的信息仅用于完成Outlook邮箱注册过程。</li>
+                        <li>注册过程中的数据传输采用安全加密方式。</li>
+                        <li>本工具不会将您的信息分享给任何第三方。</li>
+                        <li>本工具不使用Cookie跟踪用户行为。</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="spinner"></div>
+            <p class="loading-text">正在处理，请稍候...</p>
+        </div>
+
+        <div class="notification" id="notification">
+            <div class="notification-content">
+                <i class="notification-icon"></i>
+                <span class="notification-message"></span>
+            </div>
+            <button class="notification-close">&times;</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Outlook邮箱注册助手 | 本工具与Microsoft无关联</p>
+    </footer>
+
+    <!-- 脚本引用 -->
+    <script src="js/utils.js"></script>
+    <script src="js/form-validation.js"></script>
+    <script src="js/password-strength.js"></script>
+    <script src="js/email-suggestions.js"></script>
+    <script src="js/captcha.js"></script>
+    <script src="js/api-service.js"></script>
+    <script src="js/registration.js"></script>
+    <script src="js/ui-interactions.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
